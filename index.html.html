@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merchandising Costing & Planning Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f5f7fa;
+      color: #333;
+    }
+    h1, h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 26px;
+      color: #2980b9;
+    }
+    .header p {
+      margin: 4px 0;
+      font-size: 16px;
+      font-style: italic;
+      color: #555;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+    .example {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+    .input-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    .input-wrapper input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.9);
+      position: relative;
+      z-index: 1;
+    }
+    .formula-bg {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      font-size: 12px;
+      font-style: italic;
+      opacity: 0.85;
+      color: #000;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 0;
+    }
+    button {
+      padding: 10px 20px;
+      background: #2980b9;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 5px;
+    }
+    button:hover {
+      background: #1f6391;
+    }
+    .result {
+      background: #ecf0f1;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    .result p {
+      margin: 6px 0;
+      font-size: 15px;
+    }
+    .formula-list {
+      margin-top: 15px;
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #2c3e50;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .btn-group {
+      text-align: center;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Md Morshed Alam</h1>
+    <p>Textile Engineering College Zorarganj, Chattogram</p>
+  </div>
+
+  <div class="container">
+    <h2>📊 Merchandising Costing & Planning Calculator</h2>
+
+    <h3>Enter Inputs</h3>
+
+    <!-- Fabric Cost -->
+    <label>Fabric Cost (per garment)</label>
+    <div class="example">Example: 2.5 $</div>
+    <div class="input-wrapper">
+      <input type="number" id="fabric">
+      <div class="formula-bg">Fabric Consumption × Price per kg</div>
+    </div>
+
+    <!-- Trims -->
+    <label>Trims & Accessories Cost</label>
+    <div class="example">Example: 0.5 $</div>
+    <div class="input-wrapper">
+      <input type="number" id="trims">
+      <div class="formula-bg">Sum of buttons + zippers + labels...</div>
+    </div>
+
+    <!-- Overheads -->
+    <label>Total Overheads ($)</label>
+    <div class="example">Example: 1000 $</div>
+    <div class="input-wrapper">
+      <input type="number" id="overheads">
+      <div class="formula-bg">Factory Cost (Admin + Utilities)</div>
+    </div>
+
+    <!-- Capacity -->
+    <label>Production Capacity (pcs)</label>
+    <div class="example">Example: 5000 pcs</div>
+    <div class="input-wrapper">
+      <input type="number" id="capacity">
+      <div class="formula-bg">Monthly Output</div>
+    </div>
+
+    <!-- Profit -->
+    <label>Profit Margin %</label>
+    <div class="example">Example: 15%</div>
+    <div class="input-wrapper">
+      <input type="number" id="profit">
+      <div class="formula-bg">(Selling Price – Cost) ÷ Cost × 100</div>
+    </div>
+
+    <!-- Line Capacity -->
+    <label>Working Hours (per day)</label>
+    <div class="example">Example: 8</div>
+    <div class="input-wrapper">
+      <input type="number" id="hours">
+      <div class="formula-bg">(Hours × Machines × Eff%) ÷ SAM</div>
+    </div>
+
+    <label>Number of Machines</label>
+    <div class="example">Example: 20</div>
+    <div class="input-wrapper">
+      <input type="number" id="machines">
+      <div class="formula-bg">Total sewing machines in line</div>
+    </div>
+
+    <label>Efficiency %</label>
+    <div class="example">Example: 75%</div>
+    <div class="input-wrapper">
+      <input type="number" id="efficiency">
+      <div class="formula-bg">Practical efficiency level</div>
+    </div>
+
+    <label>SAM (Standard Allowed Minute)</label>
+    <div class="example">Example: 5 min</div>
+    <div class="input-wrapper">
+      <input type="number" id="sam">
+      <div class="formula-bg">Work study based value</div>
+    </div>
+
+    <!-- Order Planning -->
+    <label>Total Order Quantity (pcs)</label>
+    <div class="example">Example: 20000 pcs</div>
+    <div class="input-wrapper">
+      <input type="number" id="orderQty">
+      <div class="formula-bg">Buyer’s confirmed order qty</div>
+    </div>
+
+    <label>Daily Output (pcs)</label>
+    <div class="example">Example: 1000 pcs</div>
+    <div class="input-wrapper">
+      <input type="number" id="dailyOutput">
+      <div class="formula-bg">Per day production</div>
+    </div>
+
+    <!-- Freight -->
+    <label>Freight Cost ($)</label>
+    <div class="example">Example: 500 $</div>
+    <div class="input-wrapper">
+      <input type="number" id="freight">
+      <div class="formula-bg">Total shipping freight</div>
+    </div>
+
+    <label>No. of Pieces</label>
+    <div class="example">Example: 10000 pcs</div>
+    <div class="input-wrapper">
+      <input type="number" id="pieces">
+      <div class="formula-bg">Total garments shipped</div>
+    </div>
+
+    <div class="btn-group">
+      <button onclick="calculate()">Calculate</button>
+      <button onclick="resetForm()" style="background:#c0392b;">Reset</button>
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <div class="formula-list" id="formulaList"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      let fabric = parseFloat(document.getElementById('fabric').value) || 0;
+      let trims = parseFloat(document.getElementById('trims').value) || 0;
+      let overheads = parseFloat(document.getElementById('overheads').value) || 0;
+      let capacity = parseFloat(document.getElementById('capacity').value) || 1;
+      let profit = parseFloat(document.getElementById('profit').value) || 0;
+
+      let hours = parseFloat(document.getElementById('hours').value) || 0;
+      let machines = parseFloat(document.getElementById('machines').value) || 0;
+      let efficiency = parseFloat(document.getElementById('efficiency').value) || 0;
+      let sam = parseFloat(document.getElementById('sam').value) || 1;
+
+      let orderQty = parseFloat(document.getElementById('orderQty').value) || 0;
+      let dailyOutput = parseFloat(document.getElementById('dailyOutput').value) || 1;
+
+      let freight = parseFloat(document.getElementById('freight').value) || 0;
+      let pieces = parseFloat(document.getElementById('pieces').value) || 1;
+
+      // Calculations
+      let cm = overheads / capacity;
+      let fob = fabric + trims + cm + overheads + ((fabric + trims + cm + overheads) * profit / 100);
+      let lineCapacity = (hours * machines * (efficiency/100)) / sam;
+      let leadTime = orderQty / dailyOutput;
+      let freightPerUnit = freight / pieces;
+      let landedCost = fob + freightPerUnit;
+
+      // Display Results
+      document.getElementById('result').innerHTML = `
+        <h3>📌 Results</h3>
+        <p><b>CM (Cost of Making):</b> $${cm.toFixed(2)}</p>
+        <p><b>FOB Price:</b> $${fob.toFixed(2)}</p>
+        <p><b>Line Capacity:</b> ${lineCapacity.toFixed(2)} pcs/day</p>
+        <p><b>Production Lead Time:</b> ${leadTime.toFixed(2)} days</p>
+        <p><b>Freight Cost per Unit:</b> $${freightPerUnit.toFixed(2)}</p>
+        <p><b>Landed Cost per Unit:</b> $${landedCost.toFixed(2)}</p>
+      `;
+
+      // Display Formulas
+      document.getElementById('formulaList').innerHTML = `
+        <h4>📖 Formulas Used</h4>
+        <p><b>CM:</b> Total Overheads ÷ Production Capacity</p>
+        <p><b>FOB Price:</b> Fabric + Trims + CM + Overheads + ((Fabric + Trims + CM + Overheads) × Profit%)</p>
+        <p><b>Line Capacity (pcs/day):</b> (Working Hours × Machines × Efficiency%) ÷ SAM</p>
+        <p><b>Production Lead Time (days):</b> Total Order Quantity ÷ Daily Output</p>
+        <p><b>Freight Cost per Unit:</b> Freight ÷ No. of Pieces</p>
+        <p><b>Landed Cost per Unit:</b> FOB Price + Freight per Unit</p>
+      `;
+    }
+
+    function resetForm() {
+      document.querySelectorAll("input").forEach(input => input.value = "");
+      document.getElementById("result").innerHTML = "";
+      document.getElementById("formulaList").innerHTML = "";
+    }
+  </script>
+</body>
+</html>
